@@ -1,0 +1,5 @@
+.app {
+  min-height: 100vh;
+  background-color: var(--color-gray-50);
+  padding: 2rem 1rem;
+}
