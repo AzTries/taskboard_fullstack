@@ -217,31 +217,29 @@ pytest tests/test_tasks.py -v
 
 4. **In-memory database for tests:** Isolates tests, no need to clean up between runs.
 
-5. **Relative imports in app/:** Cleaner code organization once inside the app package.
+5. **Column ID 1 = "To Do" (position 0):** Explicit ordering via `position` field to handle API response order variability.
 
-6. **Column ID 1 = "To Do" (position 0):** Explicit ordering via `position` field to handle API response order variability.
+6. **Github Codespace instead of Locally:** Instead of implementing the project locally like always, chose to use Github Codespace to prevent 'it works on my machine' problems. Then, deployed on Render and Vercel 
 
 ### Assumptions
 
 - Only one board exists (ID=1) — this is seeded on startup
 - No user authentication — all tasks are public
 - Database persists across server restarts (SQLite file)
-- CORS is configured to allow frontend origin (Codespaces URLs + localhost)
+- CORS is configured to allow frontend origin (Codespaces URLs + localhost + Vercel deployment)
 
 ---
 
 ## What I'd Improve (With More Time)
 
 1. **User authentication** — Login/signup, multiple users, team permissions
-2. **Drag-and-drop refinement** — Better visual feedback, mobile support
-3. **WebSocket sync** — Real-time updates across browser tabs
-4. **Task details page** — Full modal with edit history, comments, attachments
-5. **Sorting options** — Sort tasks by priority, due date, creation date
-6. **Keyboard shortcuts** — Quick create, quick move, quick delete
-7. **Dark/light theme toggle** — Currently just dark mode
-8. **Batch operations** — Multi-select, bulk move, bulk delete
-9. **Undo/redo** — Track changes, allow reverting
-10. **Database indices** — Optimize queries for larger datasets
+2. **Task details page** — Full modal with edit history, comments, attachments
+3. **Sorting options** — Sort tasks by due date, creation date
+4. **Keyboard shortcuts** — Quick create, quick move, quick delete
+5. **Dark/light theme toggle** — Currently just dark mode
+6. **Batch operations** — Multi-select, bulk move, bulk delete
+7. **Undo/redo** — Track changes, allow reverting
+8. **Database indices** — Optimize queries for larger datasets
 
 ---
 
@@ -252,13 +250,15 @@ pytest tests/test_tasks.py -v
 - React components + styling: ~90 min
 - Testing (3 required tests): ~30 min
 - Bug fixes (CORS, column ordering): ~30 min
-- **Total: ~4.5 hours**
+- Deployment : ~45 min
+- **Total: ~5.5 hours**
 
 ---
 
 ## Something Interesting I Learned
 
 **Column ordering gotcha:** The API was returning columns in database insertion order, not by their `position` field. React was displaying them in that wrong order, causing new tasks to appear in the wrong column. This taught me to always sort collections by an explicit field rather than relying on query order — especially when building UIs.
+**Python version:** Render assumes Python latest version for its runs, giving explicit environment variable with python stable version 3.11 resolves this issue.
 
 ---
 
